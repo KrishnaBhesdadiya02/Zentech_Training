@@ -38,19 +38,18 @@ class HindustanTimesSpider(scrapy.Spider):
 
         # Navigation - Maximum 5 pages
         if current_page < 5:
-            next_page = response.css(f"div.listPagination a[data-page='{current_page + 1}']::attr(href)").getall()
+            next_page = response.css(f"div.listPagination a[data-page='{current_page + 1}']::attr(href)").get()
 
-            for page in next_page:
-                page_number = response.css(
-                    f'div.listPagination a[data-page="{current_page + 1}"]::attr(href)'
-                ).get()
+            page_number = response.css(
+                f'div.listPagination a[data-page="{current_page + 1}"]::attr(href)'
+            ).get()
 
-                if page_number:
-                    yield response.follow(
-                        page_number,
-                        callback=self.parse,
-                        meta={"page": current_page + 1}
-                    )
+            if page_number:
+                yield response.follow(
+                    page_number,
+                    callback=self.parse,
+                    meta={"page": current_page + 1}
+                )
 
                     
 
