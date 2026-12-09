@@ -3,7 +3,7 @@ import scrapy
 
 class HindustanTimesSpider(scrapy.Spider):
     name = "hindustan_times"
-    allowed_domains = ["www.hindustantimes.com"]
+    allowed_domains = ["hindustantimes.com"]
     start_urls = ["https://www.hindustantimes.com/cities/delhi-news/"]
 
     # StackOverflow
@@ -11,6 +11,9 @@ class HindustanTimesSpider(scrapy.Spider):
         "DEPTH_PRIORITY": 1,
         "SCHEDULER_DISK_QUEUE": "scrapy.squeues.PickleFifoDiskQueue",  #defines how Scrapy stores and orders pending requests on your hard drive
         "SCHEDULER_MEMORY_QUEUE": "scrapy.squeues.FifoMemoryQueue",
+        "ITEM_PIPELINES" : 
+        {'scrapy.pipelines.images.ImagesPipeline': 1},
+        "IMAGES_STORE": "Downloaded_images",
     }
 
     def parse(self, response):
@@ -68,6 +71,8 @@ class HindustanTimesSpider(scrapy.Spider):
         article_content = "\n".join(text.strip() for text in article_content if text.strip())
 
         image_url = response.css("figure.artImage img::attr(src)").get(default="")
+       
+        full_image_url = response.urljoin(image_url) if image_url else ""
 
         yield {
             "Article_Title": title or response.meta.get("listing_title", ""),
@@ -77,55 +82,8 @@ class HindustanTimesSpider(scrapy.Spider):
             "Article_Description": description,
             "Article_Content": article_content,
             "News_Category": response.meta.get("category", ""),
-            "Featured_Image_URL": response.urljoin(image_url) if image_url else ""
+            "Featured_Image_URL": full_image_url,
+            "image_urls": [full_image_url] if full_image_url else [],
         }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- # img_url = news.css("figure a::attr(href)").get(default="")
-
-# "Image_Url" : response.urljoin(img_url) if img_url else "",
-
-#       print("Status:", response.status)
-
-        # container = response.css("div.educationPage")
-
-        # print("Education Page:", len(container))
-
-        # news = container.css("#dataHolder div.cartHolder")
-
-        # print("Total News:", len(news))
-
-        # for item in news:
-        #     print(item.css("h2.hdg3 a::text").get())
-
-# sides = ["leftCol","centerCol","rightCol"]
-        # for side in ["leftCol","centerCol","rightCol"]:
-        #     for news in response.css(f"div.topRow div.{side}"):
-        #         for j in ["div.stackCard","div.rightCard"]:
-        #             for i in news.css(f"{j}"):  #centerCol and rightCol are not having stackCard
-        #                 title = news.css("h3 a::text").get()
-        #                 ArticalUrl = news.css("h3 a::attr(href)").get()
-        #                 yield{
-        #                     # "side" : side, 
-        #                     "Title" : title.strip() if title else None,
-        #                     "Artical_Url": response.urljoin(ArticalUrl) if ArticalUrl else None,
-        #                 }
-        # .\scrapy_env\Scripts\Activate.ps1 - to start environment.
