@@ -541,8 +541,84 @@ while True:
             print("Invalid choice.")
 
 
+# Tic Tac Toe
+import random
+def print_board(board):
+    for i in range(0, 9, 3):
+        print(" | ".join(board[i : i+3]))
+        if i < 6:
+            print("--+---+--")
 
 
+def winner(board, mark):
+    lines = [
+        (0, 1, 2), (3, 4, 5), (6, 7, 8),
+        (0, 3, 6), (1, 4, 7), (2, 5, 8),
+        (0, 4, 8), (2, 4, 6)
+    ]
+    return any(all(board[i] == mark for i in line)
+               for line in lines)
+
+board = [str(i) for i in range(1, 10)]
+mark = "X"
+
+print("1.Play with Friend.")
+print("2.Play with Computer.")
+choice = int(input("Enter Your choice:"))
+if choice == 1:
+    for _ in range(9):
+        print_board(board)
+        move = int(input(f"\nPlayer {mark} (1-9): ")) - 1
+        board[move] = mark
+    
+        if winner(board, mark):
+            print_board(board)
+            print(f"\nPlayer {mark} wins!")
+            break
+    
+        mark = "O" if mark == "X" else "X"
+    else:
+        print_board(board)
+        print("\nIt's a tie!") 
+else:
+    for _ in range(9):
+        print_board(board)
+    
+        if mark == "X":
+            move = int(input("\nYour turn (1-9): ")) - 1
+            board[move] = mark
+        else:
+            open_spots = [i for i in range(9) if board[i] not in ("X", "O")]
+            move = None
+            for i in open_spots:
+                board[i] = mark
+                if winner(board,mark):
+                    move=i
+                board[i] = str(i+1)
+                if move is not None:
+                    break
+            if move is None:
+                for i in open_spots:
+                    board[i] = "X"
+                    if winner(board,"X"):
+                        move=i
+                    board[i] = str(i+1)
+                    if move is not None:
+                        break
+            if move is None:
+                move = random.choice(open_spots)
+            print(f"\nComputer chose {move + 1}")
+            board[move] = mark 
+        
+        if winner(board, mark):
+            print_board(board)
+            print(f"\n{'You win!' if mark == 'X' else 'Computer wins!'}")
+            break
+    
+        mark = "O" if mark == "X" else "X"
+    else:
+        print_board(board)
+        print("\nIt's a tie!")
 
 
 # --Pattern--
