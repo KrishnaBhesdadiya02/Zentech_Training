@@ -1,6 +1,6 @@
 from Banking.bank import Bank
 from Banking.customers import Customers    
-from.validation import validate_name,validate_password
+from Banking.validation import validate_name,validate_password
 
 customer = Customers()
 bank = Bank()
