@@ -9,8 +9,8 @@ bank = Bank()
 while True:
     print("1.Login into your account")
     print("2.Create an account")
-    print("3.Display all accounts")
-    print("4.Exit")
+    # print("3.Display all accounts")
+    print("3.Exit")
     choice = int(input("Enter your choice:"))
     match choice:
         case 1:
@@ -76,9 +76,9 @@ while True:
                 print("Enter valid balance..!")
             else:
                 customer.Create_account(name,ps,balance)
+        # case 3:
+        #     customer.display_accounts()
         case 3:
-            customer.display_accounts()
-        case 4:
             break
         case _:
             print("Enter valid choice.")
