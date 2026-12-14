@@ -7,8 +7,7 @@ bank = Bank()
 while True:
     print("1.Login into your account")
     print("2.Create an account")
-    print("3.Display all accounts")
-    print("4.Exit")
+    print("3.Exit")
     choice = int(input("Enter your choice:"))
     match choice:
         case 1:
@@ -29,10 +28,10 @@ while True:
                     n = int(input("Enter what you want to perform:"))
                     match n:
                         case 1:
-                            amount = int(input("Enter amount to deposit:"))
+                            amount = float(input("Enter amount to deposit:"))
                             customer.deposit(an,amount)
                         case 2:
-                            amount = int(input("Enter amount to withdraw:"))
+                            amount = float(input("Enter amount to withdraw:"))
                             customer.withdraw(an,amount)
                         case 3:
                             re_ac = int(input("Enter receiver's account number:"))
@@ -41,7 +40,7 @@ while True:
                         case 4:
                             print("Balance:",customer.check_balance(an))
                         case 5:
-                            amount = int(input("Enter loan amount:"))
+                            amount = float(input("Enter loan amount:"))
                             months = int(input("Enter time period (in months):"))
                             customer.apply_for_loan(bank,an,amount,months)
                         case 6:
@@ -61,20 +60,22 @@ while True:
         case 2:
             name = input("Enter your name:")
             if not validate_name(name):
-		print("Invalid name, Please enter a valid name.")
+                print("Invalid name, Please enter a valid name.")
             else:
                 ps = input("Enter Password:")
                 if not validate_password(ps):
                     print("Invalid Password..!")
-                else:   
-                    balance = int(input("Enter balance:"))
-                    if balance < 0:
-                        print("Enter valid balance..!")
+                else:
+                    try:
+                        balance = float(input("Enter balance:"))
+                    except Exception as e:
+                        print("Exception occured:",e)
                     else:
-                	customer.Create_account(name,ps,balance)
+                        if balance < 0:
+                            print("Enter valid balance..!")
+                        else:
+                            customer.Create_account(name,ps,balance)
         case 3:
-            customer.display_accounts()
-        case 4:
             break
         case _:
             print("Enter valid choice.")
