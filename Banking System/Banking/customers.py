@@ -53,6 +53,10 @@ class Customers:
             return 0
         else:
             account = self.Find_account(str(account_number))
+            if account.loan_taken:
+                print("Account closure failed: You have an active loan with pending EMI installments.")
+                print("Please clear all outstanding dues before closing your account.")
+                return
             if account.balance > 0:
                 print("Withdraw remaining balance before closing your account.")
                 return 0
