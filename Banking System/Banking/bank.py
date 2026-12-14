@@ -71,54 +71,7 @@ class Bank:
             account.loan_amount = 0
             account.emi_amount = 0
             print("Congratulations! Your loan is fully paid off.")
+            return 1234567890
         return emi
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    def register_account(self,account_number,account_info):
-        if account_number in self.accounts:
-            print(f"Account {account_number} already exist.")
-            return 0
-        self.accounts[account_number] = account_info
-        return 1
-
-    def display_accounts(self):
-        if not self.accounts:
-            print("No accounts available.")
-            return
-        else:
-            for key,account in self.accounts.items():
-                print("Account number:",account.account_number)
-                print("Account holder name:",account.account_holder)
-                print("Account balance:",account.balance)
-                print("Bank Name:",account.bank_name)
-                print("Loan: ","Taken" if account.loan_taken else "Not taken")
-
-    
     
