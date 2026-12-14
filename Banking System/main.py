@@ -50,8 +50,8 @@ while True:
                         case 8:
                             customer.display_transaction_history(an)
                         case 9:
-                            customer.close_account(an)
-                            break
+                            if customer.close_account(an):
+                                break
                         case 10:
                             break
                         case _:
