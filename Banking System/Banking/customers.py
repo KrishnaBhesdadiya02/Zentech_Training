@@ -40,23 +40,29 @@ class Customers:
         if account_number not in self.accounts.keys():
             print(f"{account_number} account doesn't exist.")
             return
-        return self.accounts[account_number]
+        account = self.accounts[account_number]
+        if account.IsActive:
+            return self.accounts[account_number]
+        else:
+            print("Account doesn't exist.")
 
     def close_account(self,account_number):
-        if account_number not in self.accounts.keys():
+        if str(account_number) not in self.accounts.keys():
             print("Account doesn't exist.")
-            return
+            return 0
         else:
             account = self.Find_account(str(account_number))
             if account.balance > 0:
                 print("Withdraw remaining balance before closing your account.")
-                return
-            del self.accounts[account_number]
+                return 0
+            account.IsActive = False
+            print(account_number,"account closed successfully.")
+            return 1
 
     def check_balance(self,account_number):
         account = self.Find_account(str(account_number))
         if account:
-            return account.balance
+            return round(account.balance,2)
 
     def display_account_details(self,account_number):
         account = self.Find_account(str(account_number))
@@ -69,6 +75,7 @@ class Customers:
             res = account.deposit(amount)
             if res:
                 self.track_transactions(account_number,"Deposit",amount)
+                self.display_account_details(account_number)
 
         
     def withdraw(self,account_number,amount):
@@ -77,6 +84,7 @@ class Customers:
             res = account.withdraw(amount)
             if res:
                 self.track_transactions(account_number,"Withdraw",amount)
+                self.display_account_details(account_number)
 
     def transfer_money(self,transformer_account,receiver_account,amount):
         transformer = self.Find_account(str(transformer_account))
@@ -95,6 +103,7 @@ class Customers:
         transformer.balance -= amount
         receiver.balance += amount
         print(f"{amount} transfered successfully...")
+        self.display_account_details(transformer_account)
         self.track_transactions(transformer_account,"Transfered",amount,receiver_account)
         self.track_transactions(receiver_account,"Received",amount,transformer_account)
         return
@@ -118,9 +127,9 @@ class Customers:
         account = self.Find_account(str(account_number))
         if not account:
             return 0
-
         if bank.process_loan(account, loan_amount, time_period):
             self.track_transactions(account_number,"Loan taken",loan_amount)
+            self.display_account_details(account_number)
 
     def pay_emi(self,bank,account_number):
         account = self.Find_account(str(account_number))
@@ -129,3 +138,4 @@ class Customers:
         amount = bank.pay_emi(account)
         if amount != 0:
             self.track_transactions(account_number,"EMI paid",amount)
+            self.display_account_details(account_number)
