@@ -1,8 +1,10 @@
 from .account import Account
+from datetime import datetime
 
 class Customers:
     accounts = {}
     transactions={}
+    loan_details = {}
     
     def Login(self,account_number,password):
         account = self.Find_account(str(account_number))
@@ -28,7 +30,6 @@ class Customers:
                 return
             else:
                 for key,account in self.accounts.items():
-                    print("Key type:",type(key))
                     print("Account number:",account.account_number)
                     print("Account holder name:",account.account_holder)
                     print("Account balance:",account.balance)
@@ -130,12 +131,31 @@ class Customers:
         if bank.process_loan(account, loan_amount, time_period):
             self.track_transactions(account_number,"Loan taken",loan_amount)
             self.display_account_details(account_number)
+            if account_number not in self.loan_details:
+                self.loan_details[account_number] = []
+            loan_detail = {"Loan_amount":account.loan_amount, "Time_period":time_period, "EMI":account.emi_amount, "Date":datetime.now(), "Status":"Active"}
+            self.loan_details[account_number].insert(0,loan_detail)
 
+    def display_all_loans(self,account_number):
+        loans = self.loan_details[account_number]
+        if not loans:
+            print("You didn't take any loan yet!")
+            return
+        print("-"*20)
+        for i in loans:
+            for key, loan in i.items():
+                print(key,":",loan)
+            print("-"*20)
+        
     def pay_emi(self,bank,account_number):
         account = self.Find_account(str(account_number))
         if not account:
             return 0
+        
         amount = bank.pay_emi(account)
-        if amount != 0:
+        if amount == 1234567890:
+            self.loan_details[account_number][0]["Status"] = "Paid"
+            # loan = "Paid"
+        if amount != 0 and amount != 1234567890:
             self.track_transactions(account_number,"EMI paid",amount)
             self.display_account_details(account_number)
