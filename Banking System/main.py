@@ -21,10 +21,11 @@ while True:
                     print("4.Check balance")
                     print("5.Apply for loan")
                     print("6.Pay EMI")
-                    print("7.Display account details")
-                    print("8.Display transaction history")
-                    print("9.Close account")
-                    print("10.Logout")
+                    print("7.View account details")
+                    print("8.View transaction history")
+                    print("9.View loan history")
+                    print("10.Close account")
+                    print("11.Logout")
                     n = int(input("Enter what you want to perform:"))
                     match n:
                         case 1:
@@ -50,9 +51,11 @@ while True:
                         case 8:
                             customer.display_transaction_history(an)
                         case 9:
+                            customer.display_all_loans(an)
+                        case 10:
                             if customer.close_account(an):
                                 break
-                        case 10:
+                        case 11:
                             break
                         case _:
                             print("Enter valid choice.")
