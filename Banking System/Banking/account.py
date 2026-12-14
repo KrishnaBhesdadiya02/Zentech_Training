@@ -12,6 +12,7 @@ class Account:
         self.loan_amount = 0
         self.emi_amount = 0
         self.remaining_months = 0
+        self.IsActive = True
 
     def deposit(self,amount):
         if amount <= 0 :
@@ -35,7 +36,11 @@ class Account:
     def display_account_details(self):
         print("Account number:",self.account_number)
         print("Account holder name:",self.account_holder)
-        print("Account balance:",self.balance)
+        print("Account balance:",round(self.balance,2))
         print("Bank Name:",self.bank_name)
         print("Loan: ","Taken" if self.loan_taken else "Not taken")
+        if self.loan_taken:
+            print("Loan amount:",self.loan_amount)
+            print("EMI:",self.emi_amount)
+            print("Remaining months to pay EMI:",self.remaining_months)
 
