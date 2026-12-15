@@ -19,8 +19,6 @@ def validate_password(password):
         return False
     if not all(char.isalnum() or char in allowed_special for char in password):
         return False
-    if not any(not char.isspace() and not char.isspace() for char in password):
-        return False
     if any(char.isspace() for char in password):
         return False
     return True
