@@ -155,7 +155,6 @@ class Customers:
         account = self.Find_account(str(account_number))
         if not account:
             return 0
-        
         amount = bank.pay_emi(account)
         if amount == 1234567890:
             self.loan_details[account_number][0]["Status"] = "Paid"
