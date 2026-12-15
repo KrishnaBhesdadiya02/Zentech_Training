@@ -4,6 +4,7 @@ from Banking.validation import validate_name,validate_password
 
 customer = Customers()
 bank = Bank()
+
 while True:
     print("1.Login into your account")
     print("2.Create an account")
